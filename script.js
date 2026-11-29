@@ -10,30 +10,30 @@ document.addEventListener("DOMContentLoaded", () => {
   let musicPlaying = false;
   let petalsStarted = false;
 
-
   // OPEN WEDDING INVITATION
 
-  openBtn.addEventListener("click", async () => {
+  openBtn.addEventListener("click", () => {
 
     if (openBtn.disabled) return;
 
     openBtn.disabled = true;
 
     // Start music after user's tap
-    try {
-      await weddingMusic.play();
-      musicPlaying = true;
-      musicBtn.textContent = "♫ Music On";
-    } catch (error) {
-      musicPlaying = false;
-      musicBtn.textContent = "♫ Play Music";
-      console.log("Music could not start:", error);
-    }
+    weddingMusic.play()
+      .then(() => {
+        musicPlaying = true;
+        musicBtn.textContent = "♫ Music On";
+      })
+      .catch((error) => {
+        musicPlaying = false;
+        musicBtn.textContent = "♫ Play Music";
+        console.log("Music could not start:", error);
+      });
 
-    // Start curtain animation
+    // Start curtain and opening image animation
     doorScreen.classList.add("opening");
 
-    // Show main website after curtain animation
+    // Show main website after smooth opening animation
     setTimeout(() => {
 
       doorScreen.style.display = "none";
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       startPetals();
 
-    }, 2600);
+    }, 3800);
 
   });
 
@@ -64,6 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
         await weddingMusic.play();
         musicPlaying = true;
         musicBtn.textContent = "♫ Music On";
+
       } catch (error) {
         console.log("Music could not start:", error);
         musicBtn.textContent = "♫ Play Music";
@@ -77,8 +78,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // KEEP MUSIC STATE UPDATED
 
   weddingMusic.addEventListener("ended", () => {
+
     musicPlaying = false;
     musicBtn.textContent = "♫ Play Music";
+
+  });
+
+
+  weddingMusic.addEventListener("pause", () => {
+
+    if (!weddingMusic.ended) {
+      musicPlaying = false;
+      musicBtn.textContent = "♫ Play Music";
+    }
+
   });
 
 
@@ -113,6 +126,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 650);
 
   }
-
 
 });

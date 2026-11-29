@@ -1,174 +1,293 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#21070d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21070d">
 
-  <title>Royal Wedding Invitation</title>
+<title>Royal Wedding Invitation</title>
 
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- OPENING SCREEN -->
-  <section id="doorScreen" class="door-screen">
+<!-- OPENING SCREEN -->
 
-    <div class="opening-art"></div>
+<section id="doorScreen" class="door-screen">
+
+    <div class="opening-art">
+        <img src="assets/images/royal-opening.png" alt="Royal Wedding">
+    </div>
+
+    <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
 
     <button id="openBtn" class="open-btn">
-      ✦ TAP TO OPEN ✦
+        ✦ TAP TO OPEN ✦
     </button>
 
-    <div class="curtain curtain-left"></div>
-    <div class="curtain curtain-right"></div>
-
-  </section>
+</section>
 
 
-  <!-- BACKGROUND MUSIC -->
-  <audio id="weddingMusic" loop preload="auto">
+<!-- MUSIC -->
+
+<audio id="weddingMusic" loop>
     <source src="assets/music/wedding-music.mp3" type="audio/mpeg">
-  </audio>
+</audio>
 
 
-  <!-- MAIN WEBSITE -->
-  <main id="mainWebsite" hidden>
+<!-- MAIN WEBSITE -->
 
-    <!-- MUSIC CONTROL -->
-    <button id="musicBtn" class="music-btn" type="button">
-      ♫ Music On
-    </button>
+<main id="mainWebsite" class="slides-container" hidden>
 
+    <!-- SLIDE 1: ROYAL WEDDING -->
 
-    <!-- HERO -->
-    <section class="hero">
+    <section class="hero slide">
 
-      <div class="hero-content">
+        <img 
+            src="assets/images/royal-opening.png" 
+            class="royal-wedding-image" 
+            alt="Royal Wedding"
+        >
 
-        <p class="eyebrow">A CELEBRATION OF LOVE</p>
+        <p class="welcome-text">
+            Together with their families
+        </p>
 
-        <div class="ornament">❦ ✦ ❦</div>
-
-        <p class="small-label">THE WEDDING CELEBRATION OF</p>
-
-        <h1 class="hero-names">
-          Nisha <span>&</span> Chetan
-          <br>
-          <small>and</small>
-          <br>
-          Muskan <span>&</span> Govind
+        <h1 class="main-title">
+            Wedding Celebration
         </h1>
 
-        <div class="ornament">✦ ❦ ✦</div>
+        <div class="gold-divider"></div>
 
-        <p class="hero-date">10 DECEMBER 2026</p>
+        <div class="couple-names">
+            <div>Nisha</div>
+            <div class="and-symbol">&</div>
+            <div>Chetan</div>
 
-        <p class="hero-message">
-          Two beautiful beginnings, one celebration of love,
-          faith and togetherness.
+            <div class="weds-text">AND</div>
+
+            <div>Muskan</div>
+            <div class="and-symbol">&</div>
+            <div>Govind</div>
+        </div>
+
+        <p class="wedding-date">
+            10 December 2026
         </p>
 
-        <a href="#celebrations" class="gold-btn">
-          EXPLORE CELEBRATIONS
-        </a>
+        <p class="wedding-time">
+            7:00 PM onwards
+        </p>
 
-      </div>
+        <div class="gold-divider"></div>
+
+        <p class="hero-subtitle">
+            A celebration of love, blessings and forever
+        </p>
 
     </section>
 
 
-    <!-- CELEBRATIONS -->
-    <section id="celebrations" class="events">
+    <!-- SLIDE 2: CELEBRATIONS -->
 
-      <p class="eyebrow">THE FESTIVITIES</p>
+    <section class="celebrations slide">
 
-      <h2>Wedding Celebrations</h2>
+        <p class="section-subtitle">
+            The Wedding Festivities
+        </p>
 
-      <p class="section-intro">
-        Join us as we celebrate these beautiful moments together.
-      </p>
+        <h2 class="section-title">
+            Wedding Celebrations
+        </h2>
 
-      <div class="event-grid">
+        <div class="gold-divider"></div>
 
-        <div class="event-card">
-          <div class="event-icon">🌼</div>
-          <p class="event-number">08 DECEMBER 2026</p>
-          <h3>Haldi</h3>
-          <span>A day filled with sunshine and blessings.</span>
+        <div class="event-grid">
+
+            <div class="event-card">
+
+                <h3>Mata Pujan</h3>
+
+                <p class="event-date">
+                    5 December 2026
+                </p>
+
+                <p class="event-time">
+                    10:00 AM
+                </p>
+
+            </div>
+
+
+            <div class="event-card">
+
+                <h3>Haldi</h3>
+
+                <p class="event-date">
+                    8 December 2026
+                </p>
+
+            </div>
+
+
+            <div class="event-card">
+
+                <h3>Mehendi</h3>
+
+                <p class="event-date">
+                    9 December 2026
+                </p>
+
+            </div>
+
+
+            <div class="event-card">
+
+                <h3>Sangeet</h3>
+
+                <p class="event-date">
+                    9 December 2026
+                </p>
+
+            </div>
+
+
+            <div class="event-card wedding-card">
+
+                <h3>Wedding</h3>
+
+                <p class="event-date">
+                    10 December 2026
+                </p>
+
+                <p class="event-time">
+                    7:00 PM onwards
+                </p>
+
+            </div>
+
         </div>
-
-        <div class="event-card">
-          <div class="event-icon">🌿</div>
-          <p class="event-number">09 DECEMBER 2026</p>
-          <h3>Mehendi</h3>
-          <span>Beautiful colours, traditions and happiness.</span>
-        </div>
-
-        <div class="event-card">
-          <div class="event-icon">🎶</div>
-          <p class="event-number">09 DECEMBER 2026</p>
-          <h3>Sangeet</h3>
-          <span>An evening of music, dance and celebration.</span>
-        </div>
-
-        <div class="event-card featured">
-          <div class="event-icon">💍</div>
-          <p class="event-number">10 DECEMBER 2026</p>
-          <h3>Wedding Ceremony</h3>
-          <span>7:00 PM onwards</span>
-          <p>Raghukul Garden</p>
-        </div>
-
-      </div>
 
     </section>
 
 
-    <!-- WARM INVITATION -->
-    <section class="warm-invitation">
+    <!-- SLIDE 3: VENUE -->
 
-      <div class="warm-content">
+    <section id="venue" class="venue-section slide">
 
-        <div class="ornament">❦ ✦ ❦</div>
-
-        <p class="eyebrow">WITH LOVE AND BLESSINGS</p>
-
-        <h2>Warm Invitation</h2>
-
-        <p class="warm-message">
-          We are honoured to welcome you to the Wedding ceremony
-          of Nisha and Chetan, Muskan and Govind, as they begin
-          their forever journey together in faith and love.
+        <p class="section-subtitle">
+            The Celebration Awaits
         </p>
 
-        <p class="warm-thanks">
-          We thank you for being part of this blessed occasion.
-        </p>
+        <h2 class="section-title">
+            Venue
+        </h2>
 
-        <div class="ornament">✦ ❦ ✦</div>
+        <div class="gold-divider"></div>
 
-        <p class="family-message">With love and warm regards</p>
-        <h3>The Families</h3>
+        <div class="venue-card">
 
-      </div>
+            <div class="venue-icon">
+                ✦
+            </div>
+
+            <h2 class="venue-location">
+                Raghukul Garden
+            </h2>
+
+            <p>
+                Ujjain, Madhya Pradesh
+            </p>
+
+            <p class="venue-date">
+                10 December 2026
+            </p>
+
+            <a
+                href="https://maps.app.goo.gl/n3TF1njFLzzF8RAv5?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="gold-btn venue-btn">
+
+                VIEW LOCATION ON MAP
+
+            </a>
+
+        </div>
 
     </section>
 
 
-    <!-- FOOTER -->
-    <footer>
-      <p>Made with love</p>
-      <p>Nisha & Chetan | Muskan & Govind</p>
-      <p>December 2026</p>
-    </footer>
+    <!-- SLIDE 4: INVITATION MESSAGE -->
 
-  </main>
+    <section class="invitation-section slide">
 
-  <script src="script.js"></script>
+        <p class="section-subtitle">
+            With Love & Blessings
+        </p>
+
+        <h2 class="section-title">
+            Warm Invitation
+        </h2>
+
+        <div class="gold-divider"></div>
+
+        <p class="invitation-text">
+
+            We are honoured to welcome you to the Wedding ceremony
+            of Nisha and Chetan, Muskan and Govind, as they begin
+            their forever journey together in faith and love.
+
+            <br><br>
+
+            We thank you for being part of this blessed occasion.
+
+        </p>
+
+    </section>
+
+
+    <!-- SLIDE 5: FOOTER -->
+
+    <section class="footer slide">
+
+        <div class="gold-divider"></div>
+
+        <p>
+            With Love, Joy & Blessings
+        </p>
+
+        <h2>
+            Nisha & Chetan
+        </h2>
+
+        <h2>
+            Muskan & Govind
+        </h2>
+
+        <p class="footer-date">
+            10 December 2026
+        </p>
+
+        <div class="gold-divider"></div>
+
+    </section>
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button id="musicBtn" class="music-btn">
+        ♫ Music On
+    </button>
+
+</main>
+
+
+<script src="script.js"></script>
 
 </body>
 </html>

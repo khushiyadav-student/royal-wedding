@@ -1,474 +1,548 @@
-/* GENERAL */
+
+/* ================================
+   GLOBAL SETTINGS
+================================ */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
 }
 
 body {
-  background: #19070c;
-  color: #f8e7c5;
-  font-family: 'Playfair Display', serif;
-  overflow-x: hidden;
+    background:
+        radial-gradient(circle at top, #4a101b, #21070d 65%);
+    color: #f5e6c8;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
 }
 
 [hidden] {
-  display: none !important;
+    display: none !important;
 }
 
 
-/* OPENING SCREEN */
+/* ================================
+   OPENING SCREEN
+================================ */
 
 .door-screen {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  z-index: 100;
-  background: #21070d;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #21070d;
+    overflow: hidden;
 }
 
 .opening-art {
-  position: absolute;
-  inset: 0;
-  background-image: url("assets/images/royal-opening.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* TAP TO OPEN BUTTON */
-
-.open-btn {
-  position: absolute;
-  z-index: 110;
-  left: 50%;
-  bottom: 9%;
-  transform: translateX(-50%);
-  padding: 16px 32px;
-  border: 1px solid #f5d58e;
-  background: linear-gradient(135deg, #f6dfaa, #c28d43);
-  color: #40101b;
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 3px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: 0.3s;
+.opening-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.open-btn:hover {
-  box-shadow: 0 0 25px rgba(244, 207, 132, 0.8);
-  background: #ffe7b4;
-}
-
-.open-btn:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-
-/* CURTAINS */
-
-.curtain {
-  position: absolute;
-  top: 0;
-  width: 50%;
-  height: 100%;
-  z-index: 105;
-  pointer-events: none;
-
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #28000a 0px,
-      #650d20 25px,
-      #3b0613 50px,
-      #750d24 75px,
-      #30000b 100px
-    );
-
-  box-shadow: inset 0 0 45px #160006;
-  transition: transform 2.5s ease-in-out;
+.curtain-left,
+.curtain-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background:
+        linear-gradient(90deg, #26050c, #670e22, #380711);
+    z-index: 2;
+    transition: transform 3.5s ease-in-out;
 }
 
 .curtain-left {
-  left: 0;
-  border-right: 2px solid #c99c53;
+    left: 0;
+    border-right: 2px solid #c6a15a;
 }
 
 .curtain-right {
-  right: 0;
-  border-left: 2px solid #c99c53;
+    right: 0;
+    border-left: 2px solid #c6a15a;
 }
 
 .door-screen.opening .curtain-left {
-  transform: translateX(-101%);
+    transform: translateX(-100%);
 }
 
 .door-screen.opening .curtain-right {
-  transform: translateX(101%);
+    transform: translateX(100%);
 }
 
-.door-screen.opening .open-btn {
-  opacity: 0;
-  transition: opacity 0.4s;
+.open-btn {
+    position: relative;
+    z-index: 5;
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #f5df9a;
+    padding: 15px 35px;
+    font-size: 16px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-
-/* MAIN WEBSITE BACKGROUND */
-
-#mainWebsite {
-  min-height: 100vh;
-  background:
-    linear-gradient(
-      rgba(27, 5, 13, 0.78),
-      rgba(27, 5, 13, 0.88)
-    ),
-    url("assets/images/royal-background.png");
-
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+.open-btn:hover {
+    background: #d4af37;
+    color: #21070d;
 }
 
 
-/* MUSIC BUTTON */
+/* ================================
+   MAIN WEBSITE
+================================ */
 
-.music-btn {
-  position: fixed;
-  z-index: 50;
-  top: 18px;
-  right: 18px;
-  padding: 11px 19px;
-  border: 1px solid #d7b16b;
-  border-radius: 30px;
-  background: #571326;
-  color: #ffe5ae;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
-  cursor: pointer;
+.slides-container {
+    width: 100%;
+}
+
+.slide {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px 25px;
+    text-align: center;
+
+    scroll-snap-align: start;
+    overflow: visible;
 }
 
 
-/* HERO SECTION */
+/* ================================
+   ROYAL WEDDING IMAGE
+================================ */
+
+.royal-wedding-image {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 0 auto 25px;
+    border-radius: 12px;
+
+    opacity: 0;
+    transform: translateY(20px);
+    animation: royalImageAppear 1.8s ease forwards;
+    animation-delay: 0.3s;
+}
+
+@keyframes royalImageAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ================================
+   HERO SLIDE
+================================ */
 
 .hero {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 100px 20px;
-  position: relative;
+    background:
+        radial-gradient(circle at center, #4a101b, #21070d 75%);
 }
 
-.hero-content {
-  width: 100%;
-  max-width: 850px;
-  padding: 45px 25px;
-  border: 1px solid rgba(229, 190, 117, 0.6);
-  background: rgba(29, 4, 12, 0.38);
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+.welcome-text {
+    color: #d4af37;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 15px;
+    margin-bottom: 15px;
 }
 
-.eyebrow,
-.small-label {
-  font-family: 'Poppins', sans-serif;
-  color: #e8c47e;
-  font-size: 11px;
-  letter-spacing: 4px;
+.hero-subtitle {
+    color: #e8d5ad;
+    font-style: italic;
+    margin-top: 20px;
+    font-size: 18px;
 }
 
-.ornament {
-  color: #e3bd76;
-  font-size: 27px;
-  margin: 25px 0;
+.main-title {
+    color: #d4af37;
+    font-size: clamp(28px, 5vw, 55px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 20px 0;
 }
 
-.hero-names {
-  font-family: 'Cinzel', serif;
-  font-weight: 500;
-  font-size: clamp(30px, 5vw, 55px);
-  line-height: 1.55;
-  color: #ffe7b9;
-  margin: 20px 0;
+.gold-divider {
+    width: 120px;
+    height: 1px;
+    background: #d4af37;
+    margin: 25px auto;
 }
 
-.hero-names span {
-  color: #d7aa5e;
+.couple-names {
+    font-size: clamp(28px, 4vw, 48px);
+    color: #f5e6c8;
+    line-height: 1.5;
 }
 
-.hero-names small {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-style: italic;
+.and-symbol {
+    color: #d4af37;
+    font-style: italic;
+    font-size: 30px;
 }
 
-.hero-date {
-  color: #f0cd89;
-  letter-spacing: 5px;
-  margin: 25px 0;
+.weds-text {
+    color: #d4af37;
+    font-size: 15px;
+    letter-spacing: 5px;
+    margin: 20px 0;
 }
 
-.hero-message {
-  max-width: 580px;
-  margin: 20px auto;
-  color: #f0dfc3;
-  font-size: 16px;
-  line-height: 1.9;
+.wedding-date {
+    color: #d4af37;
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-top: 25px;
 }
 
-.gold-btn {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 14px 25px;
-  border: 1px solid #f3d28e;
-  background: linear-gradient(135deg, #f5dfad, #c18a3d);
-  color: #3a1019;
-  text-decoration: none;
-  font-family: 'Cinzel', serif;
-  font-size: 12px;
-  letter-spacing: 2px;
-  transition: 0.3s;
-}
-
-.gold-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 7px 22px rgba(214, 169, 89, 0.3);
+.wedding-time {
+    color: #f5e6c8;
+    margin-top: 12px;
+    font-size: 18px;
 }
 
 
-/* EVENTS SECTION */
+/* ================================
+   CELEBRATIONS SLIDE
+================================ */
 
-.events {
-  text-align: center;
-  padding: 100px 7%;
-  background: rgba(28, 5, 13, 0.72);
-  border-top: 1px solid rgba(220, 179, 104, 0.35);
-  border-bottom: 1px solid rgba(220, 179, 104, 0.35);
+.celebrations {
+    background:
+        linear-gradient(180deg, #300811, #21070d);
 }
 
-.events h2,
-.warm-invitation h2 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(28px, 4vw, 43px);
-  font-weight: 500;
-  color: #f5d99e;
-  margin: 20px 0;
+.section-subtitle {
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 15px;
 }
 
-.section-intro {
-  color: #e9d8bd;
-  line-height: 1.8;
-  margin: 15px auto 40px;
+.section-title {
+    font-size: clamp(30px, 5vw, 48px);
+    color: #f5e6c8;
+    font-weight: normal;
+    letter-spacing: 2px;
 }
 
 .event-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  max-width: 950px;
-  margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto 0;
 }
 
 .event-card {
-  padding: 35px 22px;
-  border: 1px solid #a77b43;
-  background: rgba(40, 7, 18, 0.82);
-  transition: 0.3s;
+    padding: 35px 25px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 12px;
+    transition: transform 0.3s, background 0.3s;
 }
 
 .event-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 10px 25px rgba(216, 174, 103, 0.18);
-}
-
-.event-card.featured {
-  background: rgba(92, 19, 39, 0.9);
-  border-color: #e0b96e;
-}
-
-.event-icon {
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-.event-number {
-  font-family: 'Poppins', sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #e7c27e;
-  margin: 12px 0;
+    transform: translateY(-5px);
+    background: rgba(212, 175, 55, 0.07);
 }
 
 .event-card h3 {
-  font-family: 'Cinzel', serif;
-  font-size: 25px;
-  font-weight: 500;
-  color: #ffe4b2;
-  margin: 12px 0;
+    color: #d4af37;
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 20px;
 }
 
-.event-card span,
-.event-card p:last-child {
-  color: #ead9bd;
-  font-size: 14px;
-  line-height: 1.8;
+.event-date {
+    color: #f5e6c8;
+    font-size: 18px;
+    margin-bottom: 10px;
 }
 
-
-/* WARM INVITATION */
-
-.warm-invitation {
-  min-height: 80vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 100px 20px;
-  background: rgba(27, 5, 13, 0.82);
+.event-time {
+    color: #d4af37;
+    font-size: 16px;
 }
 
-.warm-content {
-  max-width: 760px;
-  padding: 45px 30px;
-  border: 1px solid rgba(224, 184, 111, 0.65);
-  background: rgba(48, 8, 21, 0.65);
-}
-
-.warm-message {
-  color: #f5e5c9;
-  font-size: clamp(17px, 2vw, 21px);
-  line-height: 2;
-  margin: 30px auto;
-}
-
-.warm-thanks {
-  color: #f2d69e;
-  font-size: 18px;
-  line-height: 1.9;
-  margin: 25px auto;
-}
-
-.family-message {
-  color: #e8c98f;
-  font-style: italic;
-  margin-top: 25px;
-}
-
-.warm-content h3 {
-  font-family: 'Cinzel', serif;
-  font-size: 25px;
-  color: #ffe4b0;
-  margin-top: 12px;
+.wedding-card {
+    grid-column: 1 / -1;
 }
 
 
-/* FOOTER */
+/* ================================
+   VENUE SLIDE
+================================ */
 
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  background: #16050a;
-  color: #d9b775;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
-  line-height: 2;
+.venue-section {
+    background:
+        radial-gradient(circle at center, #4a101b, #21070d 75%);
+}
+
+.venue-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 25px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 15px;
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.venue-icon {
+    color: #d4af37;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.venue-location {
+    font-size: 32px;
+    font-weight: normal;
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.venue-card p {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.venue-date {
+    color: #d4af37;
+}
+
+.gold-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #21070d;
+    background: #d4af37;
+    padding: 15px 25px;
+    border-radius: 5px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.gold-btn:hover {
+    background: #f5e6c8;
+}
+
+.venue-btn {
+    margin-top: 25px;
 }
 
 
-/* FALLING PETALS */
+/* ================================
+   INVITATION SLIDE
+================================ */
+
+.invitation-section {
+    background:
+        linear-gradient(180deg, #21070d, #420d19, #21070d);
+}
+
+.invitation-text {
+    width: 100%;
+    max-width: 800px;
+    font-size: 22px;
+    line-height: 2;
+    color: #f5e6c8;
+    margin-top: 30px;
+}
+
+
+/* ================================
+   FOOTER SLIDE
+================================ */
+
+.footer {
+    background:
+        radial-gradient(circle at center, #4a101b, #21070d 75%);
+}
+
+.footer p {
+    color: #e8d5ad;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.footer h2 {
+    color: #d4af37;
+    font-weight: normal;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.footer-date {
+    letter-spacing: 3px;
+}
+
+
+/* ================================
+   MUSIC BUTTON
+================================ */
+
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(33, 7, 13, 0.9);
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 12px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.music-btn:hover {
+    background: #d4af37;
+    color: #21070d;
+}
+
+
+/* ================================
+   FALLING PETALS
+================================ */
 
 .petal {
-  position: fixed;
-  top: -30px;
-  z-index: 40;
-  pointer-events: none;
-  color: #e8bd78;
-  animation: falling linear forwards;
+    position: fixed;
+    top: -30px;
+    z-index: 50;
+    pointer-events: none;
+    color: #d4af37;
+    animation: falling linear forwards;
 }
 
 @keyframes falling {
-  to {
-    transform: translateY(110vh) rotate(480deg);
-    opacity: 0;
-  }
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 
-/* MOBILE RESPONSIVE */
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
 
 @media (max-width: 650px) {
 
-  .opening-art {
-    background-position: center;
-  }
+    .slide {
+        padding: 45px 18px;
+    }
 
-  .open-btn {
-    bottom: 8%;
-    padding: 14px 23px;
-    font-size: 11px;
-    letter-spacing: 2px;
-  }
+    .royal-wedding-image {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
 
-  .hero {
-    min-height: 90vh;
-    padding: 85px 15px;
-  }
+    .event-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
 
-  .hero-content {
-    padding: 35px 15px;
-  }
+    .wedding-card {
+        grid-column: auto;
+    }
 
-  .hero-names {
-    font-size: clamp(27px, 8vw, 39px);
-  }
+    .event-card {
+        padding: 28px 18px;
+    }
 
-  .hero-message {
-    font-size: 14px;
-  }
+    .couple-names {
+        font-size: 30px;
+    }
 
-  .events {
-    padding: 75px 18px;
-  }
+    .main-title {
+        font-size: 32px;
+    }
 
-  .event-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
+    .wedding-date {
+        font-size: 21px;
+    }
 
-  .event-card {
-    padding: 30px 18px;
-  }
+    .invitation-text {
+        font-size: 18px;
+        line-height: 1.8;
+    }
 
-  .warm-invitation {
-    padding: 75px 15px;
-  }
+    .venue-location {
+        font-size: 26px;
+    }
 
-  .warm-content {
-    padding: 35px 20px;
-  }
+    .venue-card {
+        padding: 30px 18px;
+    }
 
-  .warm-message {
-    font-size: 17px;
-  }
+    .section-title {
+        font-size: 32px;
+    }
 
-  .music-btn {
-    top: 12px;
-    right: 12px;
-    padding: 9px 14px;
-  }
+    .footer h2 {
+        font-size: 27px;
+    }
 
-  #mainWebsite {
-    background-attachment: scroll;
-  }
+    .music-btn {
+        bottom: 12px;
+        right: 12px;
+    }
+}
+
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .royal-wedding-image {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .event-card {
+        transition: none;
+    }
+
 }
