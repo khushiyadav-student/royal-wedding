@@ -1,39 +1,39 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
   const doorScreen = document.getElementById("doorScreen");
   const openBtn = document.getElementById("openBtn");
   const mainWebsite = document.getElementById("mainWebsite");
 
-  const music = document.getElementById("weddingMusic");
+  const weddingMusic = document.getElementById("weddingMusic");
   const musicBtn = document.getElementById("musicBtn");
 
-  let opened = false;
-  let playing = false;
+  let musicPlaying = false;
+  let petalsStarted = false;
 
-  // OPEN INVITATION
+
+  // OPEN WEDDING INVITATION
+
   openBtn.addEventListener("click", async () => {
 
-    if (opened) return;
+    if (openBtn.disabled) return;
 
-    opened = true;
     openBtn.disabled = true;
 
-    doorScreen.classList.add("opening");
-
-    // Music starts after visitor taps
+    // Start music after user's tap
     try {
-      await music.play();
-      playing = true;
+      await weddingMusic.play();
+      musicPlaying = true;
       musicBtn.textContent = "♫ Music On";
     } catch (error) {
-      playing = false;
-      musicBtn.textContent = "♫ Music Off";
+      musicPlaying = false;
+      musicBtn.textContent = "♫ Play Music";
+      console.log("Music could not start:", error);
     }
 
-    musicBtn.hidden = false;
+    // Start curtain animation
+    doorScreen.classList.add("opening");
 
-    // Reveal the invitation
+    // Show main website after curtain animation
     setTimeout(() => {
 
       doorScreen.style.display = "none";
@@ -41,7 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       window.scrollTo(0, 0);
 
-      revealSections();
       startPetals();
 
     }, 2600);
@@ -50,136 +49,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // MUSIC CONTROL
+
   musicBtn.addEventListener("click", async () => {
 
-    if (!playing) {
+    if (musicPlaying) {
 
-      try {
-        await music.play();
-        playing = true;
-        musicBtn.textContent = "♫ Music On";
-      } catch (error) {
-        musicBtn.textContent = "♫ Music unavailable";
-      }
+      weddingMusic.pause();
+      musicPlaying = false;
+      musicBtn.textContent = "♫ Play Music";
 
     } else {
 
-      music.pause();
-      playing = false;
-      musicBtn.textContent = "♫ Music Off";
+      try {
+        await weddingMusic.play();
+        musicPlaying = true;
+        musicBtn.textContent = "♫ Music On";
+      } catch (error) {
+        console.log("Music could not start:", error);
+        musicBtn.textContent = "♫ Play Music";
+      }
 
     }
 
   });
 
 
-  // COUNTDOWN
-  const weddingDate = new Date(
-    "2026-12-10T00:00:00+05:30"
-  ).getTime();
+  // KEEP MUSIC STATE UPDATED
 
-  function updateCountdown() {
-
-    const difference = weddingDate - Date.now();
-
-    if (difference <= 0) {
-      document.getElementById("countdown").innerHTML =
-        "<h3>The Wedding Day Is Here!</h3>";
-      return;
-    }
-
-    const days = Math.floor(difference / 86400000);
-    const hours = Math.floor((difference / 3600000) % 24);
-    const minutes = Math.floor((difference / 60000) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
-
-    document.getElementById("days").textContent =
-      String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-      String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-      String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-      String(seconds).padStart(2, "0");
-
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  weddingMusic.addEventListener("ended", () => {
+    musicPlaying = false;
+    musicBtn.textContent = "♫ Play Music";
+  });
 
 
-  // SECTION REVEAL
-  function revealSections() {
+  // FALLING FLOWER PETALS
 
-    const sections = document.querySelectorAll(".section-reveal");
-
-    sections.forEach(section => {
-
-      section.style.opacity = "0";
-      section.style.transform = "translateY(35px)";
-      section.style.transition =
-        "opacity 1s ease, transform 1s ease";
-
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
-
-          observer.unobserve(entry.target);
-
-        }
-
-      });
-
-    }, {
-      threshold: 0.12
-    });
-
-    sections.forEach(section => observer.observe(section));
-
-  }
-
-
-  // FALLING PETALS
   function startPetals() {
 
-    const flowers = ["✿", "❀", "✾", "❁"];
+    if (petalsStarted) return;
+
+    petalsStarted = true;
+
+    const flowers = ["✿", "❀", "❁", "✾"];
 
     setInterval(() => {
 
-      if (document.hidden) return;
-
-      const petal = document.createElement("span");
+      const petal = document.createElement("div");
 
       petal.className = "petal";
-
       petal.textContent =
         flowers[Math.floor(Math.random() * flowers.length)];
 
       petal.style.left = Math.random() * 100 + "vw";
-      petal.style.fontSize =
-        (12 + Math.random() * 18) + "px";
-
-      petal.style.animationDuration =
-        (5 + Math.random() * 7) + "s";
+      petal.style.fontSize = (12 + Math.random() * 14) + "px";
+      petal.style.animationDuration = (6 + Math.random() * 5) + "s";
 
       document.body.appendChild(petal);
 
       setTimeout(() => {
         petal.remove();
-      }, 14000);
+      }, 12000);
 
-    }, 700);
+    }, 650);
 
   }
+
 
 });
